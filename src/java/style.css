@@ -1,0 +1,260 @@
+:root {
+    /* Color Tokens (generated from a purple seed) */
+    --md-sys-color-primary: #6750A4;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #EADDFF;
+    --md-sys-color-on-primary-container: #21005D;
+
+    --md-sys-color-surface: #FEF7FF;
+    --md-sys-color-on-surface: #1D1B20;
+    --md-sys-color-surface-variant: #E7E0EC;
+    --md-sys-color-on-surface-variant: #49454F;
+
+    --md-sys-color-outline: #79747E;
+    --md-sys-color-outline-variant: #CAC4D0;
+
+    --md-sys-color-error: #B3261E;
+
+    /* Elevation */
+    --md-sys-elevation-level-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+
+    /* Typography */
+    --md-sys-typescale-headline-small-font: 'Roboto', sans-serif;
+    --md-sys-typescale-headline-small-weight: 400;
+    --md-sys-typescale-headline-small-size: 24px;
+    --md-sys-typescale-headline-small-line-height: 32px;
+
+    --md-sys-typescale-body-large-font: 'Roboto', sans-serif;
+    --md-sys-typescale-body-large-weight: 400;
+    --md-sys-typescale-body-large-size: 16px;
+    --md-sys-typescale-body-large-line-height: 24px;
+
+    --md-sys-typescale-label-large-font: 'Roboto', sans-serif;
+    --md-sys-typescale-label-large-weight: 500;
+    --md-sys-typescale-label-large-size: 14px;
+    --md-sys-typescale-label-large-line-height: 20px;
+
+    /* Shape */
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-small: 4px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 16px;
+}
+
+.md-card {
+    background-color: var(--md-sys-color-surface);
+    /* Could be surface-container-low in full scheme */
+    padding: 24px;
+    border-radius: var(--md-sys-shape-corner-large);
+    /* For outlined card effect usually seen on login */
+    /* border: 1px solid var(--md-sys-color-outline-variant); */
+
+    /* Using generic elevation for now */
+    box-shadow: var(--md-sys-elevation-level-1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    font-size: 48px;
+    color: var(--md-sys-color-primary);
+}
+
+.headline-small {
+    font-family: var(--md-sys-typescale-headline-small-font);
+    font-weight: var(--md-sys-typescale-headline-small-weight);
+    font-size: var(--md-sys-typescale-headline-small-size);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
+    color: var(--md-sys-color-on-surface);
+}
+
+.body-large {
+    font-family: var(--md-sys-typescale-body-large-font);
+    font-weight: var(--md-sys-typescale-body-large-weight);
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Outlined Text Field */
+.md-outlined-field {
+    position: relative;
+    border-radius: 4px;
+    /* Text field container corner */
+}
+
+.md-outlined-field input {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-typescale-body-large-font);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.md-outlined-field input:focus {
+    border-color: var(--md-sys-color-primary);
+    border-width: 2px;
+    padding: 0 15px;
+    /* Adjust for 2px border */
+}
+
+.md-outlined-field label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--md-sys-color-surface);
+    padding: 0 4px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-sys-typescale-body-large-font);
+    font-size: 16px;
+    transition: all 0.2s;
+    pointer-events: none;
+}
+
+/* Floating label effect */
+.md-outlined-field input:focus~label,
+.md-outlined-field input:not(:placeholder-shown)~label {
+    top: 0;
+    transform: translateY(-50%) scale(0.75);
+    /* scale down to ~12px */
+    color: var(--md-sys-color-primary);
+}
+
+.md-outlined-field input:not(:placeholder-shown):not(:focus)~label {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Buttons */
+.md-filled-button {
+    height: 40px;
+    border-radius: 20px;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border: none;
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: box-shadow 0.2s, background-color 0.2s;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    text-decoration: none;
+    /* Added for link buttons */
+}
+
+.md-filled-button:hover {
+    background-color: #6d58a6;
+    /* lighter shade hack, proper way is overlay */
+    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.3);
+    /* Elevation 1 */
+}
+
+.md-filled-button:active {
+    background-color: var(--md-sys-color-primary);
+    /* In real M3 active state has ripple overlay */
+}
+
+.md-outlined-button {
+    height: 40px;
+    border-radius: 20px;
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    border: 1px solid var(--md-sys-color-outline);
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    width: 100%;
+}
+
+.md-outlined-button:hover {
+    background-color: rgba(103, 80, 164, 0.08);
+}
+
+.text-button {
+    border: none;
+    background: none;
+    color: var(--md-sys-color-primary);
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+}
+
+.text-button:hover {
+    background-color: rgba(103, 80, 164, 0.08);
+    /* Primary opacity 0.08 */
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    /* Compact spacing */
+}
+
+.text-button.inline {
+    display: inline-block;
+    padding: 0 4px;
+    margin: 0;
+    vertical-align: baseline;
+}

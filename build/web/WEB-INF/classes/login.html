@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- Google Fonts: Roboto for Text, Material Symbols for Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="login-container">
+        <div class="md-card">
+            <div class="card-header">
+                <span class="material-symbols-outlined logo-icon">lock</span>
+                <h1 class="headline-small">Welcome back</h1>
+                <p class="body-large">Please sign in to continue</p>
+            </div>
+
+            <form class="login-form" method="post" action="login">
+                <!-- RETURN_URL_FIELD -->
+                <div class="md-outlined-field">
+                    <input type="email" id="email" name="email" required placeholder=" " autocomplete="email">
+                    <label for="email">Email</label>
+                </div>
+
+                <div class="md-outlined-field">
+                    <input type="password" id="password" name="password" required placeholder=" " autocomplete="current-password">
+                    <label for="password">Password</label>
+                </div>
+
+                <div class="form-actions">
+                    <a href="#" class="text-button">Forgot password?</a>
+                </div>
+                <!-- ERROR_MESSAGE -->
+                <button type="submit" class="md-filled-button">
+                    <span class="label">Login</span>
+                </button>
+            </form>
+
+            <div class="card-footer">
+                <p class="body-medium">Don't have an account? <a href="#" class="text-button inline">Sign up</a></p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
